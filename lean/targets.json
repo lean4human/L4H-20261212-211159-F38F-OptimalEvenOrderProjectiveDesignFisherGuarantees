@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-211159-F38F-OptimalEvenOrderProjectiveDesignFisherGuarantees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the best Fisher guarantee $\\eta_{\\mathrm{des}}(d,2k)$ for every pair of integers $d\\ge2$ and $k\\ge2$. Let $\\mathcal E_{2k}(d)$ be the class of all finite positively weighted exact complex projective designs of order $2k$ in $\\mathbb C^d$. Each design $E$ induces a measurement $M_E$ with Fisher floor $\\eta(M_E)$, defined below. The guarantee is\n$$\n\\eta_{\\mathrm{des}}(d,2k)=\\inf_{E\\in\\mathcal E_{2k}(d)}\\eta(M_E).\n$$\nThe bounds from Theorem One are\n$$\n\\frac12\\left(1-\\frac{d}{k(d+k)}\\right)+\\frac{d+1}{8k^2(d+k)^2}\n\\ \\le\\ \\eta_{\\mathrm{des}}(d,2k)\\ \\le\\\n\\frac12\\left(1-\\frac{d}{(k+1)(d+k-1)}\\right).\n$$\nGive a concrete value as a function of $d$ and $k$. Prove that it bounds every admissible directional Fisher value from below. For every $\\varepsilon>0$, show that an admissible design, pure state and unit tangent direction give a value strictly below the proposed value plus $\\varepsilon$. These are the two conditions certified by the Lean target.",
+          "title": "Optimal Fisher guarantees for even-order projective designs",
+          "value": "The exact coefficients would quantify the Fisher information retained uniformly over unknown pure states and their tangent directions when only the even design order and dimension are specified."
+        },
+        "zh": {
+          "statement": "求每对整数 $d\\ge2$、$k\\ge2$ 对应的最优 Fisher 保证 $\\eta_{\\mathrm{des}}(d,2k)$。令 $\\mathcal E_{2k}(d)$ 为 $\\mathbb C^d$ 中所有有限、正权重的 $2k$ 阶精确复射影设计组成的类。每个设计 $E$ 给出测量 $M_E$，其 Fisher 下限 $\\eta(M_E)$ 定义如下。所求的统一保证为\n$$\n\\eta_{\\mathrm{des}}(d,2k)=\\inf_{E\\in\\mathcal E_{2k}(d)}\\eta(M_E).\n$$\n定理一给出的上下界为\n$$\n\\frac12\\left(1-\\frac{d}{k(d+k)}\\right)+\\frac{d+1}{8k^2(d+k)^2}\n\\ \\le\\ \\eta_{\\mathrm{des}}(d,2k)\\ \\le\\\n\\frac12\\left(1-\\frac{d}{(k+1)(d+k-1)}\\right).\n$$\n请给出由 $d$、$k$ 决定的具体值，并证明它是所有合格方向 Fisher 值的下界。对每个 $\\varepsilon>0$，还须给出合格的设计、纯态与单位切向量，使方向 Fisher 值严格小于所给值加 $\\varepsilon$。Lean 目标验证这两项条件。",
+          "title": "偶数阶射影设计的最优 Fisher 保证",
+          "value": "精确系数将说明仅由维数和偶数设计阶所能保证的 Fisher 信息保留比例，并且统一适用于未知纯态及其各个切方向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhiyao Yang",
+          "Bowen Xiao",
+          "Huangjun Zhu"
+        ],
+        "locator": "Page Fifteen, Section Six, first mathematical question in the open questions paragraph. See also Page Seven, Section Three, subsection B, immediately after Equation Twenty-Five.",
+        "path": "README.md",
+        "prior_credit": "Yang, Xiao and Zhu proved the lower and upper bounds in Theorem One. Their Corollary One gives the sharp bound on the total weight of zero-probability outcomes that yields the Fisher upper bound.",
+        "revision": "05b959bbfcef0fa1809515844c29fad58aae207d",
+        "sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d"
+      },
+      "state": "preparing",
+      "target_digest": "05a8a8fd98f8ceb4d9db222d33161647bc52e34eb91e5ca8a5c0047532efc79c"
+    }
+  }
 }
