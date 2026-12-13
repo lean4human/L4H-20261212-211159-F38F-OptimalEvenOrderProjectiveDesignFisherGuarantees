@@ -24,6 +24,30 @@
           "value": "精确系数将说明仅由维数和偶数设计阶所能保证的 Fisher 信息保留比例，并且统一适用于未知纯态及其各个切方向。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimension and half-order can each equal two. The ket pairs can include singular pure states. Omit terms with zero Born probability and allow approximation by directional values for arbitrarily small positive tolerances.",
+        "correspondence": {
+          "conclusion": "The asked-for concrete function must be a lower bound on each directional value, with a directional value strictly below the proposed value plus every positive tolerance. This characterizes the greatest lower bound at each allowed pair.",
+          "correspondence": "The tensor coordinates and permutation average give the moment operators of Equation Two. The normalized form and the set of values implement Equations Eight through Ten and the infimum of Equation Sixteen. The manuscript supplies the concrete-answer requirement for the optimality certificate.",
+          "definitions": "A design is a finite labeled positive probability ensemble of unit kets through their rank-one projectors with exact Haar moments. Its normalized directional Fisher form gives the floor after optimization over unit horizontal directions and pure states.",
+          "hypotheses": "Use all natural dimensions and half-orders at least two. Use finite positive real weights of sum one and complex unit kets. Exact moments run from order one through twice the half-order. The pure-state and tangent kets are unit and complex orthogonal.",
+          "reviewer": "site-review-Nb7nIfGwaorDlvpn0H2FII4nLjFALyNzmoZ8KX5QSGU",
+          "scope": "This is the externally posed Fisher question for even orders from four onward. Theorem One settles order two and gives bounds for the scope under review. The odd-order Hellinger and measurement-resource questions have different quantities or quantifiers.",
+          "source_statement": "The first mathematical question on page fifteen of the fixed paper asks for the optimal even-order Fisher guarantees. Page seven after Equation Twenty-Five describes the same gap. Equation Sixteen defines the quantity."
+        },
+        "dependencies": "The source uses a Haar moment identity and the rank-one Fisher expression. The target defines their finite matrix and scalar versions with Mathlib. The proved paper bounds give context for the open value.",
+        "domains": "Dimensions, half-orders, design sizes and tensor orders are natural numbers. Kets and matrix entries are complex. The normalized Fisher form, all weights, the candidate values and the tolerances are real.",
+        "evidence": {
+          "audit_sha256": "adc488a2bcdb64516ff9499f0714645e6d2b6febcfef8a4af5b6adf34e818c3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "707f05e751a204673bf300d50eab9ccf249a1b0c4e99636a6c3df0506060002e"
+        },
+        "nonvacuity": "The paper states finite positive exact design existence in Appendix C and gives an even-order construction in Lemma Thirteen. Two distinct coordinate unit vectors supply a pure-state ket and a horizontal unit ket in every allowed dimension.",
+        "preparer": "site-publication-05b959bbfcef0fa1809515844c29fad58aae207d",
+        "reviewer": "site-review-Nb7nIfGwaorDlvpn0H2FII4nLjFALyNzmoZ8KX5QSGU",
+        "source_sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d",
+        "target_digest": "05a8a8fd98f8ceb4d9db222d33161647bc52e34eb91e5ca8a5c0047532efc79c"
+      },
       "source": {
         "authors": [
           "Zhiyao Yang",
@@ -36,7 +60,7 @@
         "revision": "05b959bbfcef0fa1809515844c29fad58aae207d",
         "sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05a8a8fd98f8ceb4d9db222d33161647bc52e34eb91e5ca8a5c0047532efc79c"
     }
   }
