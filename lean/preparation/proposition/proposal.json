@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A design $E=\\{(\\pi_i,\\phi_i)\\}_i$ is a finite labeled ensemble. The weights satisfy $\\pi_i>0$ and $\\sum_i\\pi_i=1$. Write $\\phi_i=|x_i\\rangle\\langle x_i|$ for the rank-one projector of a unit ket $x_i\\in\\mathbb C^d$.",
+      "id": "finite-design",
+      "lean_fragment": "def FisherExactProjectiveDesign (d t : ℕ) {m : ℕ} (w : Fin m → ℝ)\n    (φ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ i, 0 < w i) ∧\n  (∑ i, w i) = 1 ∧\n  (∀ i, star (φ i) ⬝ᵥ φ i = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_i\\pi_i\\phi_i^{\\otimes s}=\\frac{P_{\\mathrm{sym}}^{(s)}}{\\binom{d+s-1}{s}}\n\\qquad (1\\le s\\le 2k),\n$$\nwhere $P_{\\mathrm{sym}}^{(s)}$ is the orthogonal projector onto the symmetric tensors of order $s$.",
+      "id": "tensor-moments",
+      "lean_fragment": "  (∀ s : ℕ, 1 ≤ s → s ≤ t →\n    (∑ i, (w i : ℂ) • fisherDesignTensorPower s (fisherDesignProjector (φ i))) =\n      ((Nat.choose (d + s - 1) s : ℂ)⁻¹) • fisherDesignSymmetricProjector d s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take a unit pure-state ket $\\psi$ and a unit horizontal ket $\\nu$ with $\\langle\\psi,\\nu\\rangle=0$.",
+      "id": "horizontal-unit-pairs",
+      "lean_fragment": "def fisherDesignDirectionalValues (d t : ℕ) : Set ℝ :=\n  {r | ∃ (m : ℕ) (w : Fin m → ℝ) (φ : Fin m → Fin d → ℂ) (ψ ν : Fin d → ℂ),\n    FisherExactProjectiveDesign d t w φ ∧\n    star ψ ⬝ᵥ ψ = 1 ∧\n    star ν ⬝ᵥ ν = 1 ∧\n    star ψ ⬝ᵥ ν = 0 ∧\n    r = fisherDesignNormalizedForm w φ ψ ν}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $a_i=\\langle x_i,\\psi\\rangle$ and $b_i=\\langle x_i,\\nu\\rangle$, using the inner product $\\langle x,y\\rangle=x^\\dagger y$. The Born probability is $d\\pi_i|a_i|^2$. The normalized Fisher quadratic form is\n$$\nQ_E(\\psi,\\nu)=\\sum_{i:\\,|a_i|^2>0} d\\pi_i\\,\n\\frac{\\bigl(\\operatorname{Re}(\\overline{a_i}b_i)\\bigr)^2}{|a_i|^2}.\n$$\nThe sum omits the zero-probability outcomes at $\\psi$.",
+      "id": "directional-fisher",
+      "lean_fragment": "noncomputable def fisherDesignNormalizedForm {d m : ℕ} (w : Fin m → ℝ)\n    (φ : Fin m → Fin d → ℂ) (ψ ν : Fin d → ℂ) : ℝ := by\n  classical\n  exact ∑ i : Fin m,\n    let a := star (φ i) ⬝ᵥ ψ\n    let b := star (φ i) ⬝ᵥ ν\n    if 0 < Complex.normSq a then\n      ((d : ℝ) * w i) * (Complex.re (star a * b)) ^ 2 / Complex.normSq a\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the best Fisher guarantee $\\eta_{\\mathrm{des}}(d,2k)$ for every pair of integers $d\\ge2$ and $k\\ge2$. Let $\\mathcal E_{2k}(d)$ be the class of all finite positively weighted exact complex projective designs of order $2k$ in $\\mathbb C^d$. Each design $E$ induces a measurement $M_E$ with Fisher floor $\\eta(M_E)$, defined below. The guarantee is\n$$\n\\eta_{\\mathrm{des}}(d,2k)=\\inf_{E\\in\\mathcal E_{2k}(d)}\\eta(M_E).\n$$",
+      "id": "design-infimum",
+      "lean_fragment": "def FisherEvenOrderGuarantee (value : ℕ → ℕ → ℝ) : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 2 ≤ k →\n    (∀ r ∈ fisherDesignDirectionalValues d (2 * k), value d k ≤ r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a concrete value as a function of $d$ and $k$. Prove that it bounds every admissible directional Fisher value from below. For every $\\varepsilon>0$, show that an admissible design, pure state and unit tangent direction give a value strictly below the proposed value plus $\\varepsilon$. These are the two conditions certified by the Lean target.",
+      "id": "optimal-value",
+      "lean_fragment": "def FisherEvenOrderGuarantee (value : ℕ → ℕ → ℝ) : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 2 ≤ k →\n    (∀ r ∈ fisherDesignDirectionalValues d (2 * k), value d k ≤ r) ∧\n    (∀ ε : ℝ, 0 < ε →\n      ∃ r ∈ fisherDesignDirectionalValues d (2 * k), r < value d k + ε)\n\n/-- A solution provides a concrete value function and certifies its optimality. -/\ndef wishpool_target_prop : Prop :=\n  ∃ value : ℕ → ℕ → ℝ, FisherEvenOrderGuarantee value",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05b959bbfcef0fa1809515844c29fad58aae207d",
+  "reading": {
+    "en": {
+      "contribution": "The target certifies a supplied value function in every admissible dimension and order by checking a uniform lower bound and the existence of directional values within every positive tolerance. The manuscript asks for a concrete value function.",
+      "credit": "Zhiyao Yang, Bowen Xiao and Huangjun Zhu posed this question on page fifteen of the first arXiv version and identified the gap on page seven. Their Theorem One proves lower and upper bounds. Their Corollary One identifies the sharp zero-probability weight used to obtain the upper bound.",
+      "motivation": "A fixed measurement of an unknown pure state should retain sensitivity in every tangent direction. The question asks how much normalized Fisher information is guaranteed by the even design order and dimension alone.",
+      "statement": "Determine the best Fisher guarantee $\\eta_{\\mathrm{des}}(d,2k)$ for every pair of integers $d\\ge2$ and $k\\ge2$. Let $\\mathcal E_{2k}(d)$ be the class of all finite positively weighted exact complex projective designs of order $2k$ in $\\mathbb C^d$. Each design $E$ induces a measurement $M_E$ with Fisher floor $\\eta(M_E)$, defined below. The guarantee is\n$$\n\\eta_{\\mathrm{des}}(d,2k)=\\inf_{E\\in\\mathcal E_{2k}(d)}\\eta(M_E).\n$$\nThe bounds from Theorem One are\n$$\n\\frac12\\left(1-\\frac{d}{k(d+k)}\\right)+\\frac{d+1}{8k^2(d+k)^2}\n\\ \\le\\ \\eta_{\\mathrm{des}}(d,2k)\\ \\le\\\n\\frac12\\left(1-\\frac{d}{(k+1)(d+k-1)}\\right).\n$$\nGive a concrete value as a function of $d$ and $k$. Prove that it bounds every admissible directional Fisher value from below. For every $\\varepsilon>0$, show that an admissible design, pure state and unit tangent direction give a value strictly below the proposed value plus $\\varepsilon$. These are the two conditions certified by the Lean target.",
+      "title": "Optimal Fisher guarantees for even-order projective designs"
+    },
+    "zh": {
+      "contribution": "题面要求给出具体值函数。冻结目标用它在每组允许参数上验证两个条件，即它是每个合格方向值的下界，并且合格方向值能在任意正容差内逼近它。",
+      "credit": "Zhiyao Yang、Bowen Xiao 和 Huangjun Zhu 在论文首版第十五页提出此问，第七页说明偶数阶最优值仍待确定。作者在定理一证明上下界，并用推论一的零概率总权重最优界得到 Fisher 上界。",
+      "motivation": "对未知纯态使用固定测量时，每个切方向都应保有灵敏度。原问要求确定仅凭维数与偶数设计阶能够统一保证的归一化 Fisher 信息比例。",
+      "statement": "求每对整数 $d\\ge2$、$k\\ge2$ 对应的最优 Fisher 保证 $\\eta_{\\mathrm{des}}(d,2k)$。令 $\\mathcal E_{2k}(d)$ 为 $\\mathbb C^d$ 中所有有限、正权重的 $2k$ 阶精确复射影设计组成的类。每个设计 $E$ 给出测量 $M_E$，其 Fisher 下限 $\\eta(M_E)$ 定义如下。所求的统一保证为\n$$\n\\eta_{\\mathrm{des}}(d,2k)=\\inf_{E\\in\\mathcal E_{2k}(d)}\\eta(M_E).\n$$\n定理一给出的上下界为\n$$\n\\frac12\\left(1-\\frac{d}{k(d+k)}\\right)+\\frac{d+1}{8k^2(d+k)^2}\n\\ \\le\\ \\eta_{\\mathrm{des}}(d,2k)\\ \\le\\\n\\frac12\\left(1-\\frac{d}{(k+1)(d+k-1)}\\right).\n$$\n请给出由 $d$、$k$ 决定的具体值，并证明它是所有合格方向 Fisher 值的下界。对每个 $\\varepsilon>0$，还须给出合格的设计、纯态与单位切向量，使方向 Fisher 值严格小于所给值加 $\\varepsilon$。Lean 目标验证这两项条件。",
+      "title": "偶数阶射影设计的最优 Fisher 保证"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-211159-F38F-OptimalEvenOrderProjectiveDesignFisherGuarantees",
+  "review_scope": {
+    "boundary_cases": "The dimension and half-order can each equal two. The ket pairs can include singular pure states. Omit terms with zero Born probability and allow approximation by directional values for arbitrarily small positive tolerances.",
+    "correspondence": {
+      "conclusion": "The asked-for concrete function must be a lower bound on each directional value, with a directional value strictly below the proposed value plus every positive tolerance. This characterizes the greatest lower bound at each allowed pair.",
+      "correspondence": "The tensor coordinates and permutation average give the moment operators of Equation Two. The normalized form and the set of values implement Equations Eight through Ten and the infimum of Equation Sixteen. The manuscript supplies the concrete-answer requirement for the optimality certificate.",
+      "definitions": "A design is a finite labeled positive probability ensemble of unit kets through their rank-one projectors with exact Haar moments. Its normalized directional Fisher form gives the floor after optimization over unit horizontal directions and pure states.",
+      "hypotheses": "Use all natural dimensions and half-orders at least two. Use finite positive real weights of sum one and complex unit kets. Exact moments run from order one through twice the half-order. The pure-state and tangent kets are unit and complex orthogonal.",
+      "reviewer": "site-review-Nb7nIfGwaorDlvpn0H2FII4nLjFALyNzmoZ8KX5QSGU",
+      "scope": "This is the externally posed Fisher question for even orders from four onward. Theorem One settles order two and gives bounds for the scope under review. The odd-order Hellinger and measurement-resource questions have different quantities or quantifiers.",
+      "source_statement": "The first mathematical question on page fifteen of the fixed paper asks for the optimal even-order Fisher guarantees. Page seven after Equation Twenty-Five describes the same gap. Equation Sixteen defines the quantity."
+    },
+    "dependencies": "The source uses a Haar moment identity and the rank-one Fisher expression. The target defines their finite matrix and scalar versions with Mathlib. The proved paper bounds give context for the open value.",
+    "domains": "Dimensions, half-orders, design sizes and tensor orders are natural numbers. Kets and matrix entries are complex. The normalized Fisher form, all weights, the candidate values and the tolerances are real.",
+    "nonvacuity": "The paper states finite positive exact design existence in Appendix C and gives an even-order construction in Lemma Thirteen. Two distinct coordinate unit vectors supply a pure-state ket and a horizontal unit ket in every allowed dimension.",
+    "preparer": "site-publication-05b959bbfcef0fa1809515844c29fad58aae207d",
+    "reviewer": "site-review-Nb7nIfGwaorDlvpn0H2FII4nLjFALyNzmoZ8KX5QSGU",
+    "source_sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d",
+    "target_digest": "05a8a8fd98f8ceb4d9db222d33161647bc52e34eb91e5ca8a5c0047532efc79c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhiyao Yang",
+      "Bowen Xiao",
+      "Huangjun Zhu"
+    ],
+    "locator": "Page Fifteen, Section Six, first mathematical question in the open questions paragraph. See also Page Seven, Section Three, subsection B, immediately after Equation Twenty-Five.",
+    "path": "README.md",
+    "prior_credit": "Yang, Xiao and Zhu proved the lower and upper bounds in Theorem One. Their Corollary One gives the sharp bound on the total weight of zero-probability outcomes that yields the Fisher upper bound.",
+    "revision": "05b959bbfcef0fa1809515844c29fad58aae207d",
+    "sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d"
+  },
+  "source_digest": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d",
+  "sources": {
+    "README.md": {
+      "sha256": "aa8122619422cba32bcf2c7e67e2adb25b0166e8ab9405c0b721d95b91a66c7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- The matrix of the rank-one projector for a unit ket. -/\nnoncomputable def fisherDesignProjector {d : ℕ} (x : Fin d → ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  Matrix.vecMulVec x (star x)\n\n/-- The tensor power in the basis of words of length s. -/\nnoncomputable def fisherDesignTensorPower {d : ℕ} (s : ℕ) (P : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin s → Fin d) (Fin s → Fin d) ℂ :=\n  Matrix.of fun u v => ∏ j : Fin s, P (u j) (v j)\n\n/-- Averaging all tensor-factor permutations projects onto symmetric tensors. -/\nnoncomputable def fisherDesignSymmetricProjector (d s : ℕ) :\n    Matrix (Fin s → Fin d) (Fin s → Fin d) ℂ := by\n  classical\n  exact Matrix.of fun u v =>\n    (∑ σ : Equiv.Perm (Fin s), if v ∘ σ = u then (1 : ℂ) else 0) / (s.factorial : ℂ)\n\n/-- The finite, positively weighted exact complex projective designs of Equation 2. -/\ndef FisherExactProjectiveDesign (d t : ℕ) {m : ℕ} (w : Fin m → ℝ)\n    (φ : Fin m → Fin d → ℂ) : Prop :=\n  (∀ i, 0 < w i) ∧\n  (∑ i, w i) = 1 ∧\n  (∀ i, star (φ i) ⬝ᵥ φ i = 1) ∧\n  (∀ s : ℕ, 1 ≤ s → s ≤ t →\n    (∑ i, (w i : ℂ) • fisherDesignTensorPower s (fisherDesignProjector (φ i))) =\n      ((Nat.choose (d + s - 1) s : ℂ)⁻¹) • fisherDesignSymmetricProjector d s)\n\n/-- Equation 10 for the associated measurement, with zero Born terms omitted. -/\nnoncomputable def fisherDesignNormalizedForm {d m : ℕ} (w : Fin m → ℝ)\n    (φ : Fin m → Fin d → ℂ) (ψ ν : Fin d → ℂ) : ℝ := by\n  classical\n  exact ∑ i : Fin m,\n    let a := star (φ i) ⬝ᵥ ψ\n    let b := star (φ i) ⬝ᵥ ν\n    if 0 < Complex.normSq a then\n      ((d : ℝ) * w i) * (Complex.re (star a * b)) ^ 2 / Complex.normSq a\n    else 0\n\n/-- Directional values over all admissible designs, pure kets, and unit horizontal kets. -/\ndef fisherDesignDirectionalValues (d t : ℕ) : Set ℝ :=\n  {r | ∃ (m : ℕ) (w : Fin m → ℝ) (φ : Fin m → Fin d → ℂ) (ψ ν : Fin d → ℂ),\n    FisherExactProjectiveDesign d t w φ ∧\n    star ψ ⬝ᵥ ψ = 1 ∧\n    star ν ⬝ᵥ ν = 1 ∧\n    star ψ ⬝ᵥ ν = 0 ∧\n    r = fisherDesignNormalizedForm w φ ψ ν}\n\n/-- Certifies the value of Equation 16 as a uniform bound with sharpness at every tolerance. -/\ndef FisherEvenOrderGuarantee (value : ℕ → ℕ → ℝ) : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 2 ≤ k →\n    (∀ r ∈ fisherDesignDirectionalValues d (2 * k), value d k ≤ r) ∧\n    (∀ ε : ℝ, 0 < ε →\n      ∃ r ∈ fisherDesignDirectionalValues d (2 * k), r < value d k + ε)\n\n/-- A solution provides a concrete value function and certifies its optimality. -/\ndef wishpool_target_prop : Prop :=\n  ∃ value : ℕ → ℕ → ℝ, FisherEvenOrderGuarantee value\n",
+    "state": "preparing",
+    "target_digest": "05a8a8fd98f8ceb4d9db222d33161647bc52e34eb91e5ca8a5c0047532efc79c"
+  },
+  "target_id": "proposition"
+}
